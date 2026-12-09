@@ -13,6 +13,7 @@ What we are building, the pages and the phases live in `plan.md`. Read it before
 ## Stack
 - Next.js (App Router) + React + TypeScript (strict mode)
 - Tailwind CSS for styling
+- shadcn/ui for base components (copied into `components/ui/`, so they are our code and can be edited)
 - Zod for form validation; React Hook Form for forms
 - Auth: the backend sets an httpOnly cookie. The frontend never stores tokens in localStorage or JavaScript-readable cookies.
 - This repo never talks to the database. It only calls the backend API.
@@ -22,11 +23,18 @@ What we are building, the pages and the phases live in `plan.md`. Read it before
 src/
   app/                    routes only (page.tsx, layout.tsx, loading.tsx, error.tsx)
   features/<name>/        one folder per feature, each with: components/, api.ts, schemas.ts, types.ts
-  components/ui/          small shared building blocks (Button, Input, Select, Modal)
+  components/ui/          shadcn base components only (Button, Input, Dialog, Select...)
+  components/shared/      our own reusable components built from ui/ (FormField, DataTable, ConfirmDialog, PageHeader)
   lib/                    api client, formatting helpers (money, dates), constants
   types/                  shared types
 ```
 Routes in `app/` stay thin: they load data and render feature components.
+
+Component placement:
+- A component used by one feature lives in `features/<name>/components/`.
+- It moves to `components/shared/` only when two or more features need it.
+- One component per file. Form logic (validation, submit handling) goes in its own file or hook next to the form, not inside the visual component.
+- Never edit shadcn files in `ui/` for one feature's needs; wrap them in `shared/` or the feature instead.
 
 ## Code rules
 - **Server Components by default.** Fetch data on the server. Add `"use client"` only for things that need clicks, typing or browser state.
