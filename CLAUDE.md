@@ -17,6 +17,7 @@ What we are building, the pages and the phases live in `plan.md`. Read it before
 - Zod for form validation; React Hook Form for forms
 - Auth: the backend sets an httpOnly cookie. The frontend never stores tokens in localStorage or JavaScript-readable cookies.
 - This repo never talks to the database. It only calls the backend API.
+- Package manager: pnpm only. Never use npm or yarn, and never commit `package-lock.json`. Commit `pnpm-lock.yaml`.
 
 ## Folder structure
 ```
