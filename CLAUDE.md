@@ -8,6 +8,7 @@ What we are building, the pages and the phases live in `plan.md`. Read it before
 - Everything in this repo is written in English: code, file names, comments, commit messages, docs.
 - The whole website UI is in English too (buttons, labels, dropdowns, messages). Users may type names and notes in Bangla or English.
 - The owner must be able to read and understand every file later. If a piece of code is hard to follow, rewrite it simpler.
+- `plan.md` exists in both repos (`krvilla_backend` and `krvilla_frontend`) and must stay identical. Whenever the plan changes, update `plan.md` in both repos in the same piece of work, and tell the owner that both were updated.
 
 ## Stack
 - Next.js (App Router) + React + TypeScript (strict mode)
